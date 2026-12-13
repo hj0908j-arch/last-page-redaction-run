@@ -27,7 +27,7 @@ function Index() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   return (
-    <main className="paper-grain min-h-screen bg-paper text-ink">
+    <main className="paper-grain relative min-h-screen bg-paper text-ink">
       <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-5 sm:px-8">
         <Hud state={state} />
         <GameCanvas ref={canvasRef} />

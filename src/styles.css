@@ -167,7 +167,7 @@
   }
 }
 
-.paper-grain { position: relative; isolation: isolate; }
+.paper-grain { isolation: isolate; }
 .paper-grain::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-image:
@@ -180,7 +180,7 @@
 .ink-button:active { transform: translate(2px,2px); box-shadow: 0 0 0 var(--stamp); }
 .paper-button { font-family: var(--font-mono); letter-spacing: 0.3em; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
 .paper-button:hover { background: var(--paper-dark); }
-.stamp-button { font-family: var(--font-mono); letter-spacing: 0.3em; color: var(--stamp); border: 3px double var(--stamp); background: transparent; }
+.stamp-button { font-family: var(--font-mono); letter-spacing: 0.3em; color: var(--paper); border: 3px double var(--stamp); background: transparent; }
 .stamp-button:hover { background: var(--stamp); color: var(--paper); }
 .ink-cell { width: 1.6rem; height: 2rem; border: 2px solid var(--ink); border-radius: 0.35rem 0.35rem 0.5rem 0.5rem; background: transparent; position: relative; }
 .ink-cell::before { content: ""; position: absolute; top: -6px; left: 30%; width: 40%; height: 5px; background: var(--ink); }
@@ -193,3 +193,7 @@
 .strike-red { position: relative; }
 .strike-red::after { content: ""; position: absolute; left: -6%; right: -6%; top: 52%; height: 0.18em; background: var(--stamp); transform: rotate(-3deg); animation: strike .5s .2s ease-out both; transform-origin: left; }
 @keyframes strike { from { scale: 0 1; } to { scale: 1 1; } }
+.type-caret { animation: caret 0.8s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.reveal-up { animation: reveal 0.8s ease-out both; }
+@keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
