@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Game UI state (gameState, hp, redactionGauge, page) lives in the pure reducer src/game/gameState.ts, exposed via useGameUI; the future engine drives the UI only through these actions so logic stays testable and separate from rendering.
+- No physics/movement/combat code in this repo yet: the engine attaches to <canvas id="game-canvas"> via the ref in GameCanvas.

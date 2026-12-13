@@ -1,23 +1,47 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useRef } from "react";
+import { useGameUI } from "@/game/useGameUI";
+import { TitleOverlay } from "@/components/game/TitleOverlay";
+import { Hud } from "@/components/game/Hud";
+import { GameCanvas } from "@/components/game/GameCanvas";
+import { ClearOverlay } from "@/components/game/ClearOverlay";
+import { GameOverOverlay } from "@/components/game/GameOverOverlay";
+import { DebugPanel } from "@/components/game/DebugPanel";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "REDACTOR: LAST PAGE — 최종 폐기 명령서" },
+      { name: "description", content: "문서 검열관의 마지막 임무를 다룬 2D 횡스크롤 액션 게임." },
+      { property: "og:title", content: "REDACTOR: LAST PAGE" },
+      { property: "og:description", content: "문서 검열관의 마지막 임무를 다룬 2D 횡스크롤 액션 게임." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { state, actions } = useGameUI();
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="paper-grain min-h-screen bg-paper text-ink">
+      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-5 sm:px-8">
+        <Hud state={state} />
+        <GameCanvas ref={canvasRef} />
+        <p className="text-center font-mono text-[10px] tracking-[0.3em] text-ink-faded">
+          — 본 문서는 열람 즉시 폐기됨 · DEPT. OF REDACTION —
+        </p>
+      </div>
+
+      {state.gameState === "title" && <TitleOverlay onStart={actions.startGame} />}
+      {state.gameState === "clear" && (
+        <ClearOverlay isLastPage={state.page >= state.totalPages} onNext={actions.nextPage} onRetry={actions.restart} />
+      )}
+      {state.gameState === "gameover" && <GameOverOverlay onRetry={actions.restart} />}
+      {state.gameState !== "title" && <DebugPanel actions={actions} gauge={state.redactionGauge} />}
+    </main>
   );
 }
